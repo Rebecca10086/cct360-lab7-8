@@ -75,7 +75,7 @@ function cardHTML(item) {
   `;
 }
 
-tourList.innerHTML = items.map(cardHTML).join("");
+
 const savedCount = document.querySelector("#savedCount");
 const savedIds = new Set();
 
@@ -107,3 +107,54 @@ tourList.addEventListener("click", function (event) {
 // - Category buttons (.filter-btn) set activeCategory, move is-active and aria-pressed.
 // - #searchBox (input event) sets query. Ignore capital letters.
 // - #count shows "Showing 3 of 8 items". If nothing matches, show a message.
+let activeCategory = "All";
+let query = "";
+
+// Draw the matching menu items and update the result count.
+function update() {
+  const shown = items.filter(function (item) {
+    const matchesCategory =
+      activeCategory === "All" || item.category === activeCategory;
+    const matchesSearch = item.title.toLowerCase().includes(query);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  tourList.innerHTML = shown.map(cardHTML).join("");
+
+for (const button of tourList.querySelectorAll(".save-btn")) {
+  const isSaved = savedIds.has(button.dataset.id);
+  button.classList.toggle("is-saved", isSaved);
+  button.textContent = isSaved ? "Saved" : "Save";
+  button.setAttribute("aria-pressed", String(isSaved));
+}
+
+const resultCount = document.querySelector("#count");
+resultCount.textContent = shown.length === 0
+  ? `Showing 0 of ${items.length} items. No matching items.`
+  : `Showing ${shown.length} of ${items.length} items`;
+}
+const filterButtons = document.querySelectorAll(".filter-btn");
+const searchBox = document.querySelector("#searchBox");
+
+for (const button of filterButtons) {
+  // Select a category and refresh the menu.
+  button.addEventListener("click", function () {
+    activeCategory = button.dataset.category;
+
+    for (const filterButton of filterButtons) {
+      const isActive = filterButton === button;
+      filterButton.classList.toggle("is-active", isActive);
+      filterButton.setAttribute("aria-pressed", String(isActive));
+    }
+
+    update();
+  });
+}
+
+// Search the selected category as the visitor types.
+searchBox.addEventListener("input", function () {
+  query = searchBox.value.trim().toLowerCase();
+  update();
+});
+update();
