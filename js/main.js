@@ -41,7 +41,66 @@ themeButton.addEventListener("click", function () {
 // - Draw the cards into #tourList with map and join.
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
+const tourList = document.querySelector("#tourList");
 
+// Format a menu item's price for display.
+function priceLabel(price) {
+  if (price === 0) {
+    return "Free";
+  }
+
+  if (price < 5) {
+    return "Under $5";
+  }
+
+  return `$${price}`;
+}
+
+// Build one menu card from an item in data.js.
+function cardHTML(item) {
+  return `
+    <div class="col-12 col-md-6 col-lg-4">
+      <article class="card h-100">
+        <div class="card-body">
+          <h2 class="h5">${item.title}</h2>
+          <p>${item.category}</p>
+          <p>${priceLabel(item.price)}</p>
+          <button type="button" class="btn btn-outline-primary save-btn"
+                  data-id="${item.id}" aria-pressed="false">
+            Save
+          </button>
+        </div>
+      </article>
+    </div>
+  `;
+}
+
+tourList.innerHTML = items.map(cardHTML).join("");
+const savedCount = document.querySelector("#savedCount");
+const savedIds = new Set();
+
+// Handle all Save buttons and update the saved count.
+tourList.addEventListener("click", function (event) {
+  const button = event.target.closest(".save-btn");
+
+  if (!button) {
+    return;
+  }
+
+  const id = button.dataset.id;
+
+  if (savedIds.has(id)) {
+    savedIds.delete(id);
+  } else {
+    savedIds.add(id);
+  }
+
+  const isSaved = savedIds.has(id);
+  button.classList.toggle("is-saved", isSaved);
+  button.textContent = isSaved ? "Saved" : "Save";
+  button.setAttribute("aria-pressed", String(isSaved));
+  savedCount.textContent = savedIds.size;
+});
 // PART D: FILTER AND SEARCH
 // - Two state variables: activeCategory and query.
 // - One update() function: filter the items, draw them, update #count.
