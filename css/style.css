@@ -5,3 +5,95 @@
 .filter-btn.is-active {
   outline: 3px solid var(--bs-primary-border);
 }
+:root {
+  --cafe-bg: #f7f3e9;
+  --cafe-surface: #fffdf8;
+  --cafe-text: #242a24;
+  --cafe-accent: #285442;
+  --cafe-on-accent: #ffffff;
+  --cafe-border: #d8d3c6;
+}
+
+[data-bs-theme="dark"] {
+  --cafe-bg: #171e1a;
+  --cafe-surface: #232e27;
+  --cafe-text: #f4f0e6;
+  --cafe-accent: #b3d6b9;
+  --cafe-on-accent: #18221b;
+  --cafe-border: #526358;
+}
+
+body {
+  background-color: var(--cafe-bg);
+  color: var(--cafe-text);
+}
+
+header {
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--cafe-border);
+}
+
+#pageTitle {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+#filters {
+  flex-wrap: wrap;
+}
+
+#filters .filter-btn {
+  background-color: var(--cafe-surface);
+  color: var(--cafe-accent);
+  border: 1px solid var(--cafe-border);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+}
+
+#filters .filter-btn.is-active {
+  background-color: var(--cafe-accent);
+  color: var(--cafe-on-accent);
+}
+
+#tourList .card {
+  background-color: var(--cafe-surface);
+  color: var(--cafe-text);
+  border: 1px solid var(--cafe-border);
+  border-radius: 1rem;
+}
+
+#tourList .card-body {
+  padding: 1.25rem;
+}
+
+#tourList .save-btn {
+  color: var(--cafe-accent);
+  border-color: var(--cafe-accent);
+}
+
+#tourList .save-btn:hover,
+#tourList .save-btn.is-saved {
+  background-color: var(--cafe-accent);
+  color: var(--cafe-on-accent);
+}
+#pageTitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--cafe-accent);
+}
+
+/* Add a short accent line under the heading. */
+#pageTitle::after {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 0.2rem;
+  margin-top: 0.55rem;
+  border-radius: 999px;
+  background-color: var(--cafe-accent);
+}
